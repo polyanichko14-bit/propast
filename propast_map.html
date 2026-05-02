@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#0a0a0a;
+  color:#e8e4d9;
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+.container{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+
+.headline{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(28px,5vw,52px);
+  font-weight:900;
+  line-height:1.05;
+  color:#fff;
+  margin-bottom:8px;
+  letter-spacing:-1px;
+}
+
+.sub{
+  font-size:14px;
+  color:#666;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:48px;
+}
+
+/* TIMELINE — дорога в пропасть */
+.road{
+  position:relative;
+  margin:0 0 64px;
+}
+
+.road-line{
+  position:absolute;
+  left:28px;
+  top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,#333,#e74c3c 60%,#8b0000);
+}
+
+.age-block{
+  position:relative;
+  padding:0 0 40px 72px;
+  opacity:0;
+  transform:translateX(-16px);
+  transition:all .5s ease;
+}
+.age-block.visible{opacity:1;transform:translateX(0)}
+
+.age-dot{
+  position:absolute;
+  left:19px;
+  top:4px;
+  width:20px;height:20px;
+  border-radius:50%;
+  border:2px solid;
+  background:#0a0a0a;
+  z-index:2;
+}
+
+.age-label{
+  font-family:'Unbounded',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#555;
+  margin-bottom:6px;
+  text-transform:uppercase;
+}
+
+.age-title{
+  font-size:18px;
+  font-weight:500;
+  color:#e8e4d9;
+  margin-bottom:10px;
+  line-height:1.3;
+}
+
+.age-facts{
+  list-style:none;
+}
+
+.age-facts li{
+  font-size:13px;
+  color:#999;
+  padding:3px 0;
+  padding-left:16px;
+  position:relative;
+  line-height:1.5;
+}
+
+.age-facts li::before{
+  content:'→';
+  position:absolute;
+  left:0;
+  color:#444;
+  font-size:11px;
+}
+
+.age-facts li strong{color:#e8e4d9}
+
+/* цвета по возрасту */
+.a20 .age-dot{border-color:#4a9eff;color:#4a9eff}
+.a30 .age-dot{border-color:#f39c12}
+.a40 .age-dot{border-color:#e67e22}
+.a50 .age-dot{border-color:#e74c3c}
+.a60 .age-dot{border-color:#8b0000}
+
+.a20 .age-label{color:#4a9eff}
+.a30 .age-label{color:#f39c12}
+.a40 .age-label{color:#e67e22}
+.a50 .age-label{color:#e74c3c}
+.a60 .age-label{color:#8b0000}
+
+/* СТАТИСТИКА — удар цифрами */
+.stats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  margin-bottom:64px;
+}
+
+.stat-card{
+  background:#111;
+  padding:24px 20px;
+  border:1px solid #1a1a1a;
+  opacity:0;
+  transform:translateY(12px);
+  transition:all .5s ease;
+}
+.stat-card.visible{opacity:1;transform:translateY(0)}
+
+.stat-num{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(32px,5vw,48px);
+  font-weight:900;
+  line-height:1;
+  margin-bottom:8px;
+}
+
+.stat-text{
+  font-size:12px;
+  color:#555;
+  line-height:1.5;
+  letter-spacing:.3px;
+}
+
+.red{color:#e74c3c}
+.orange{color:#e67e22}
+.yellow{color:#f39c12}
+.blue{color:#4a9eff}
+
+/* ФИНАЛЬНЫЙ УДАР */
+.final-block{
+  background:#0f0000;
+  border:1px solid #3a0000;
+  border-left:3px solid #e74c3c;
+  padding:32px;
+  margin-bottom:48px;
+  opacity:0;
+  transition:opacity .8s ease;
+}
+.final-block.visible{opacity:1}
+
+.final-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  color:#e74c3c;
+  margin-bottom:16px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.final-text{
+  font-size:14px;
+  color:#aaa;
+  line-height:1.8;
+}
+
+.final-text strong{color:#e8e4d9}
+
+/* ВЫХОД */
+.exit-block{
+  text-align:center;
+  padding:40px 0;
+  border-top:1px solid #1a1a1a;
+  opacity:0;
+  transition:opacity .8s ease .3s;
+}
+.exit-block.visible{opacity:1}
+
+.exit-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(18px,3vw,28px);
+  font-weight:900;
+  color:#fff;
+  margin-bottom:12px;
+}
+
+.exit-sub{
+  font-size:13px;
+  color:#444;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* прогресс боли */
+.pain-bar{
+  height:4px;
+  background:#1a1a1a;
+  border-radius:2px;
+  margin:12px 0 4px;
+  overflow:hidden;
+}
+.pain-fill{
+  height:100%;
+  border-radius:2px;
+  width:0;
+  transition:width 1.2s ease .2s;
+}
+.pain-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#444;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="sub">карта реальности · без анестезии</div>
+  <h1 class="headline">Ты идёшь<br>в пропасть.</h1>
+  <p style="color:#555;font-size:14px;margin-bottom:56px;line-height:1.7">
+    Не завтра. Прямо сейчас. Каждый день без направления — это кирпич в стену, об которую ты ударишься в 50.
+    <br>Вот факты. Не мнения.
+  </p>
+
+  <!-- ДОРОГА -->
+  <div class="road">
+    <div class="road-line"></div>
+
+    <div class="age-block a20">
+      <div class="age-dot"></div>
+      <div class="age-label">20–30 лет</div>
+      <div class="age-title">Иллюзия бесконечности</div>
+      <ul class="age-facts">
+        <li>Тело прощает всё — плохой сон, стресс, фастфуд. <strong>Ты думаешь, так будет всегда.</strong></li>
+        <li>Гормоны на пике. Кажется, что энергия — это ты, а не биохимия.</li>
+        <li>Решения принимаются реактивно: работа, партнёр, город — по инерции или случаю.</li>
+        <li>«Потом разберусь» — главная стратегия. <strong>Потом не наступает.</strong></li>
+      </ul>
+      <div class="pain-bar"><div class="pain-fill" style="background:#4a9eff;width:15%" data-w="15"></div></div>
+      <div class="pain-label"><span>уровень боли</span><span>низкий · незаметный</span></div>
+    </div>
+
+    <div class="age-block a30">
+      <div class="age-dot"></div>
+      <div class="age-label">30–40 лет</div>
+      <div class="age-title">Первый счёт</div>
+      <ul class="age-facts">
+        <li>Хронический стресс начинает менять биохимию. <strong>Кортизол разрушает мозг и сосуды тихо.</strong></li>
+        <li>Первые звоночки: давление, тревога, бессонница. Игнорируются.</li>
+        <li>Ипотека, дети, должность. Жизнь сужается до выживания. <strong>Про себя забываешь полностью.</strong></li>
+        <li>По данным ВОЗ: депрессия у 30-летних выросла на 40% за последние 15 лет.</li>
+      </ul>
+      <div class="pain-bar"><div class="pain-fill" style="background:#f39c12" data-w="35"></div></div>
+      <div class="pain-label"><span>уровень боли</span><span>нарастающий</span></div>
+    </div>
+
+    <div class="age-block a40">
+      <div class="age-dot"></div>
+      <div class="age-label">40–50 лет</div>
+      <div class="age-title">Кризис не среднего возраста — диагноз</div>
+      <ul class="age-facts">
+        <li><strong>Средний возраст первого инфаркта у мужчин — 45–54 года.</strong> Не 70. 45.</li>
+        <li>Онкология: у 40-летних риск в 10 раз выше чем в 20. Большинство случаев — результат накопленного воспаления.</li>
+        <li>Выгорание: клинически диагностируется у каждого третьего работающего после 40.</li>
+        <li>«Зачем я всё это делаю?» — этот вопрос начинает звучать каждый день. <strong>Ответа нет.</strong></li>
+      </ul>
+      <div class="pain-bar"><div class="pain-fill" style="background:#e67e22" data-w="65"></div></div>
+      <div class="pain-label"><span>уровень боли</span><span>критический</span></div>
+    </div>
+
+    <div class="age-block a50">
+      <div class="age-dot"></div>
+      <div class="age-label">50–60 лет</div>
+      <div class="age-title">Счёт предъявлен</div>
+      <ul class="age-facts">
+        <li><strong>65% людей старше 55 имеют минимум одно хроническое заболевание.</strong> Большинство — два и больше.</li>
+        <li>Среднестатистический 55-летний принимает 3–5 таблеток в день. Это не лечение — это управление разрушением.</li>
+        <li>Сожаления: исследование Брони Вэйр («5 сожалений умирающих») — <strong>№1: "Я жил не своей жизнью".</strong></li>
+        <li>Энергии на изменения нет. Тело не справляется. Окно возможностей закрывается.</li>
+      </ul>
+      <div class="pain-bar"><div class="pain-fill" style="background:#e74c3c" data-w="85"></div></div>
+      <div class="pain-label"><span>уровень боли</span><span>невыносимый</span></div>
+    </div>
+
+    <div class="age-block a60">
+      <div class="age-dot"></div>
+      <div class="age-label">60+ лет</div>
+      <div class="age-title">Финал без сценария</div>
+      <ul class="age-facts">
+        <li>Средняя продолжительность «здоровых» лет — 63. После — дожитие с ограничениями.</li>
+        <li><strong>80% людей умирают, не реализовав то, что считали важным.</strong></li>
+        <li>Деменция: каждый третий человек старше 85. Формируется за 20 лет до симптомов — то есть сейчас.</li>
+        <li>Последние годы: 5+ препаратов, зависимость, потеря автономии. <strong>Это хуже быстрой смерти.</strong></li>
+      </ul>
+      <div class="pain-bar"><div class="pain-fill" style="background:#8b0000" data-w="100"></div></div>
+      <div class="pain-label"><span>уровень боли</span><span>терминальный</span></div>
+    </div>
+  </div>
+
+  <!-- ЦИФРЫ -->
+  <div style="font-family:'Unbounded',sans-serif;font-size:10px;letter-spacing:3px;color:#333;text-transform:uppercase;margin-bottom:24px">удар цифрами</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num red">1 из 3</div>
+      <div class="stat-text">умрёт от сердечно-сосудистых заболеваний. Большинство — предотвратимо. Предотвращать не стали.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num orange">47%</div>
+      <div class="stat-text">времени бодрствования человек проводит в блуждании ума. Почти половина жизни — в автопилоте (Harvard, 2010).</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num yellow">63 года</div>
+      <div class="stat-text">— средний возраст конца здоровых лет. Не смерти. Конца полноценной жизни.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num blue">700 млн</div>
+      <div class="stat-text">осознанных квантов действия у каждого человека за жизнь. 90% уходят в шум без направления.</div>
+    </div>
+  </div>
+
+  <!-- ФИНАЛ -->
+  <div class="final-block">
+    <div class="final-title">Почему это происходит с каждым</div>
+    <div class="final-text">
+      Это не слабость и не глупость. Это <strong>архитектура по умолчанию</strong>.<br><br>
+      Три силы внутри тебя — инстинкт выживания, жажда признания, поиск смысла — тянут в разные стороны. 
+      Когда они не сонаправлены, их энергия гасит друг друга. 
+      <strong>Ты тратишь силы на внутреннюю войну, а не на жизнь.</strong><br><br>
+      Тело без направления разрушается. Не потому что ты плохой. 
+      Потому что <strong>хаос внутри создаёт воспаление снаружи</strong> — буквально, биохимически.<br><br>
+      Каждый день без сонаправленности — это день, когда тело немного ближе к первому из трёх: 
+      <strong>инсульту, инфаркту или раку.</strong> Улыбайся и маши.
+    </div>
+  </div>
+
+  <div class="exit-block">
+    <div class="exit-title">Выход существует.<br>Но его не видно снизу.</div>
+    <div class="exit-sub" style="margin-top:16px">пока хаос — это норма</div>
+  </div>
+
+</div>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      const fill = e.target.querySelector('.pain-fill');
+      if(fill) {
+        const w = fill.dataset.w;
+        setTimeout(() => fill.style.width = w + '%', 200);
+      }
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll('.age-block,.stat-card,.final-block,.exit-block').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
